@@ -281,11 +281,19 @@ textarea {
   margin-bottom: 0;
 }
 
+/* Two short fields side by side (Date and Rating), so the Add form fits Chrome's 600px popup. */
+.field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  gap: 10px;
+}
+
 .field-action {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 8px;
+  padding: 1px 8px;
+  line-height: 14px;
   background: transparent;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -357,6 +365,14 @@ textarea {
   min-height: 18px;
 }
 
+/* The Add confirmation stays on one line so the popup never grows past its bottom edge;
+   a long title is shortened, and the full message is in the tooltip. */
+#add-status {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .status.is-error,
 .history-week-status.is-error {
   color: var(--danger);
@@ -401,10 +417,10 @@ textarea {
 /* An unfinished entry from another page, waiting above the Add form. */
 .draft-notice {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 12px;
-  padding: 8px 10px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 6px 10px;
   background: var(--card);
   border: 1px solid var(--border);
   border-left: 3px solid var(--accent);
@@ -414,15 +430,23 @@ textarea {
   line-height: 1.4;
 }
 
+.draft-notice-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .draft-notice-title {
   color: var(--text);
   font-weight: 600;
-  overflow-wrap: anywhere;
 }
 
 .draft-notice-actions {
   display: flex;
-  gap: 12px;
+  flex-shrink: 0;
+  gap: 10px;
 }
 
 .draft-notice-actions button {

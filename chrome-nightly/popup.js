@@ -75,6 +75,7 @@ function el(tag, className, text) {
 
 function setStatus(element, message, isError = false) {
   element.textContent = message;
+  element.title = message; // Full text on hover where a status is shortened to one line.
   element.classList.toggle("is-error", isError);
 }
 
@@ -256,6 +257,7 @@ function renderParkedDrafts() {
   if (!latest) return;
   notice.querySelector(".draft-notice-title").textContent = draftLabel(latest);
   notice.querySelector(".draft-notice-more").textContent = parkedDrafts.length > 1 ? ` (+${parkedDrafts.length - 1} more)` : "";
+  notice.querySelector(".draft-notice-text").title = notice.querySelector(".draft-notice-text").textContent;
 }
 
 // Swap the newest set-aside entry into the form. A draft already in the form is set aside in its place.
@@ -390,7 +392,7 @@ async function addEntry(event) {
     await queueDraftWrite(() => storage.remove("addDraft"));
     writeDraft(Core.emptyDraft({ date: localDateString() }));
     formHasDraft = false;
-    flashStatus($("add-status"), `Added "${entry.title}" to Week ${targetWeek.weekNumber}`);
+    flashStatus($("add-status"), `Added to Week ${targetWeek.weekNumber}: "${entry.title}"`);
     await prefillFromTab();
   } catch (error) {
     setStatus($("add-status"), errorMessage(error), true);

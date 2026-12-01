@@ -31,7 +31,7 @@
   <!-- Add Entry -->
   <section id="tab-add" class="tab-content active">
     <div id="parked-draft" class="draft-notice" role="status" hidden>
-      <span class="draft-notice-text">Unfinished entry set aside: “<span class="draft-notice-title"></span>”<span class="draft-notice-more"></span></span>
+      <span class="draft-notice-text">Set aside: “<span class="draft-notice-title"></span>”<span class="draft-notice-more"></span></span>
       <span class="draft-notice-actions">
         <button type="button" data-parked="restore">Restore</button>
         <button type="button" data-parked="discard">Discard</button>
@@ -50,14 +50,16 @@
         Type
         <select id="entry-type" data-type-menu></select>
       </label>
-      <label>
-        Date
-        <input type="date" id="entry-date" required>
-      </label>
-      <label>
-        Rating (1-10)
-        <input type="number" id="entry-rating" min="1" max="10">
-      </label>
+      <div class="field-row">
+        <label>
+          Date
+          <input type="date" id="entry-date" required>
+        </label>
+        <label>
+          Rating (1-10)
+          <input type="number" id="entry-rating" min="1" max="10">
+        </label>
+      </div>
       <div class="field">
         <div class="field-head">
           <label for="entry-note">Note</label>
@@ -66,7 +68,7 @@
             Expand
           </button>
         </div>
-        <textarea id="entry-note" rows="3" maxlength="100000" placeholder="Quick thoughts, or expand for the full notebook"></textarea>
+        <textarea id="entry-note" rows="2" maxlength="100000" placeholder="Quick thoughts, or expand for the full notebook"></textarea>
       </div>
       <button type="submit" id="btn-add" class="btn">Add</button>
       <div id="add-status" class="status" role="status"></div>
@@ -92,14 +94,16 @@
         Type
         <select id="edit-type" data-type-menu></select>
       </label>
-      <label>
-        Date
-        <input type="date" id="edit-date" required>
-      </label>
-      <label>
-        Rating (1-10)
-        <input type="number" id="edit-rating" min="1" max="10">
-      </label>
+      <div class="field-row">
+        <label>
+          Date
+          <input type="date" id="edit-date" required>
+        </label>
+        <label>
+          Rating (1-10)
+          <input type="number" id="edit-rating" min="1" max="10">
+        </label>
+      </div>
       <div class="field">
         <div class="field-head">
           <label for="edit-note">Note</label>
@@ -108,7 +112,7 @@
             Expand
           </button>
         </div>
-        <textarea id="edit-note" rows="3" maxlength="100000"></textarea>
+        <textarea id="edit-note" rows="2" maxlength="100000"></textarea>
       </div>
       <div class="edit-actions">
         <button type="submit" class="btn">Save</button>
