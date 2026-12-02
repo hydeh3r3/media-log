@@ -61,6 +61,14 @@ function setup({ title = "", url = "", type = "article", delayed = false, reject
 // a manual edit during the lookup wins, and a saved draft title is left alone.
 const sites = [
   {
+    name: "AnikotoTV .bz HD suffix",
+    tab: { id: 17, url: "https://anikototv.bz/watch/though-i-am-an-inept-villainess-5e26f/ep-3", title: "Though I Am an Inept Villainess Episode 1 Online in HD - Anikoto" },
+    title: "Though I Am an Inept Villainess Episode 1",
+    type: "anime",
+    lookups: [false, true],
+    manualTitle: "My anime episode title",
+  },
+  {
     name: "AnikotoTV .bz",
     tab: { id: 15, url: "https://anikototv.bz/watch/draw-this-then-die-5xdt/ep-2", title: "Watch Draw This, Then Die! Episode 2 Anime Online | Anikoto" },
     title: "Draw This, Then Die! Episode 2",

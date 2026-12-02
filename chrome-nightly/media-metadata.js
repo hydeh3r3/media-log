@@ -19,8 +19,9 @@
   };
   const youtubeDomains = ["youtube.com", "youtu.be", "youtube-nocookie.com"];
   const anikotoTvDomains = ["anikototv.to", "anikototv.bz"];
+  const anikotoDomains = ["anikoto.cz", "anikoto.com", ...anikotoTvDomains];
   const animePaheDomains = ["animepahe.com", "animepahe.pw"];
-  const animeDomains = ["anikoto.cz", "anikoto.com", ...anikotoTvDomains, "crunchyroll.com", "hidive.com", ...animePaheDomains, "funimation.com"];
+  const animeDomains = [...anikotoDomains, "crunchyroll.com", "hidive.com", ...animePaheDomains, "funimation.com"];
   const mangaDomains = ["mangadex.org", "mangaplus.shueisha.co.jp", "mangafire.to", "mangafreak.me", "manga4life.com", "manganato.com", "comick.io", "comick.dev", "webtoons.com"];
   // Absolute HTTP(S) URLs only.
   function parseURL(raw) {
@@ -124,9 +125,14 @@
       clean: (title) => title.replace(/^\s*Read\s+/i, "").replace(/\s+-\s+MangaFreak\s*$/i, ""),
     },
     {
-      matches: (host) => onAny(host, anikotoTvDomains),
-      clean: (title) => title.replace(/^\s*Watch\s+/i, "")
-        .replace(/\s+Anime\s+(?:English\s+SUB\/DUB\s+-|Online\s+\|)\s+Anikoto\s*$/i, ""),
+      matches: (host) => onAny(host, anikotoDomains),
+      clean: (title, host) => {
+        const cleaned = onAny(host, anikotoTvDomains)
+          ? title.replace(/^\s*Watch\s+/i, "")
+            .replace(/\s+Anime\s+(?:English\s+SUB\/DUB\s+-|Online\s+\|)\s+Anikoto\s*$/i, "")
+          : title;
+        return cleaned.replace(/\s+Online\s+in\s+HD\s+-\s+Anikoto\s*$/i, "");
+      },
     },
     { matches: (host) => onAny(host, youtubeDomains), clean: (title) => title.replace(/\s+-\s+YouTube\s*$/i, "") },
     {
@@ -143,7 +149,7 @@
       : typeof signals.title === "string" ? signals.title : "";
     if (!page) return { title: rawTitle, type: null, reason: "Use an HTTP or HTTPS content page" };
     const rule = titleRules.find((item) => item.matches(page.host));
-    const title = rule ? rule.clean(rawTitle) : rawTitle;
+    const title = rule ? rule.clean(rawTitle, page.host) : rawTitle;
     if (rule?.type) return { title, type: rule.type, reason: rule.reason };
     const entity = selectEntity(signals, input.url || signals.url);
     return { title, ...typeForPage(page, signals, entity, rawTitle) };
